@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f3ed">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>Maison — Tableau de bord</title>
+</head>
+<body>
+<aside class="rail">
+  <a class="brand" href="#accueil" aria-label="Maison, accueil"><span data-icon="home"></span></a>
+  <div class="rail-nav">
+    <button class="nav active" data-view="accueil"><span data-icon="grid"></span><small>Accueil</small></button>
+    <button class="nav" data-view="calendrier"><span data-icon="calendar"></span><small>Semaine</small></button>
+    <button class="nav" data-view="notes"><span data-icon="note"></span><small>Notes</small></button>
+  </div>
+  <button class="nav rail-settings" data-view="reglages"><span data-icon="settings"></span><small>Réglages</small></button>
+</aside>
+<main>
+<header class="top">
+  <div class="identity"><div class="eyebrow"><span class="spark">✳</span> MAISON / TABLEAU DE BORD</div><h1 id="greeting">Bonjour à la maison</h1><div class="date-line" id="dateLine"></div></div>
+  <div class="top-actions">
+    <button class="icon-btn" id="fullscreen" title="Plein écran" aria-label="Plein écran"><span data-icon="expand"></span></button>
+    <button class="profile" id="profileBtn"><span class="avatar" id="avatar">M</span><span id="profileName">Mon profil</span><span data-icon="chevron"></span></button>
+  </div>
+</header>
+<section id="homeView">
+<div class="overview">
+  <article class="weather">
+    <svg class="landscape" viewBox="0 0 640 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <defs>
+       <linearGradient id="sky" x2="0.9" y2="1"><stop stop-color="#343960"/><stop offset="1" stop-color="#626697"/></linearGradient>
+       <linearGradient id="hill" x2=".8" y2="1"><stop stop-color="#777bae"/><stop offset="1" stop-color="#424675"/></linearGradient>
+       <linearGradient id="front" x2="1" y2=".7"><stop stop-color="#555b91"/><stop offset="1" stop-color="#292e57"/></linearGradient>
+      </defs>
+      <rect width="640" height="240" fill="url(#sky)"/>
+      <circle cx="479" cy="69" r="36" fill="#f3d9a2"/>
+      <circle cx="479" cy="69" r="45" fill="none" stroke="#f3d9a2" stroke-opacity=".14"/>
+      <path d="M398 55h37q9-14 21-5 8-5 14 5h23" fill="none" stroke="#d4c9e6" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+      <path d="M508 94h58q8-11 20-5 10-12 22 5h32" fill="none" stroke="#c5bddd" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+      <path d="M235 200 Q320 150 365 154 T463 131 Q501 115 533 136 T640 113 V240 H235Z" fill="#8888b2" opacity=".72"/>
+      <path d="M195 240 Q273 170 348 177 T474 151 Q525 133 565 151 T640 145 V240Z" fill="url(#hill)"/>
+      <path d="M230 240 Q313 199 386 198 T503 173 Q560 150 640 181 V240Z" fill="#62689d"/>
+      <path d="M290 240 Q368 201 443 207 T548 190 Q590 174 640 193 V240Z" fill="url(#front)"/>
+      <path d="M380 240 Q465 213 524 220 T640 203 V240Z" fill="#30365e"/>
+      <g fill="#e2d5ec" opacity=".55"><circle cx="347" cy="31" r="1.5"/><circle cx="544" cy="28" r="1.4"/><circle cx="588" cy="52" r="1.2"/><circle cx="403" cy="83" r="1.4"/></g>
+    </svg>
+    <div class="weather-content">
+      <div class="card-label light"><span data-icon="sun"></span> MÉTÉO</div>
+      <div class="temperature" id="temperature">—°</div>
+      <div id="weatherDesc">Chargement de la météo…</div>
+      <button class="location" id="locationBtn"><span data-icon="pin"></span><span id="cityName">Paris</span><span data-icon="chevron"></span></button>
+    </div>
+  </article>
+  <article class="today panel">
+    <div class="panel-heading"><div class="card-label"><span data-icon="check"></span> AUJOURD’HUI</div><span class="count" id="todayCount">0</span></div>
+    <div id="todayList" class="today-list"></div>
+    <button class="text-btn" id="todayAdd"><span data-icon="plus"></span> Ajouter une tâche</button>
+  </article>
+</div>
+</section>
+<section id="calendarView" class="calendar-panel panel">
+ <div class="calendar-top">
+   <div><div class="eyebrow muted">ORGANISATION</div><h2>Calendrier de la semaine</h2></div>
+   <div class="calendar-actions">
+     <button class="plain-btn" id="thisWeek">Aujourd’hui</button>
+     <div class="arrows"><button id="prevWeek" aria-label="Semaine précédente"><span data-icon="left"></span></button><button id="nextWeek" aria-label="Semaine suivante"><span data-icon="right"></span></button></div>
+     <button class="primary" id="addEvent"><span data-icon="plus"></span> Ajouter</button>
+   </div>
+ </div>
+ <div class="week-range" id="weekRange"></div>
+ <div class="calendar-scroll" id="calendarScroll">
+  <div class="calendar-grid" id="calendarGrid"></div>
+ </div>
+ <div class="calendar-hint"><span data-icon="info"></span> Touchez un créneau pour ajouter une tâche. Touchez une tâche pour la modifier.</div>
+</section>
+<section id="notesView" class="panel extra-view" hidden>
+ <div class="panel-heading"><div><div class="eyebrow muted">MAISON</div><h2>Mes notes</h2></div></div>
+ <p class="subtle">Une liste libre pour les idées et les choses à retenir.</p>
+ <textarea id="notesText" rows="12" placeholder="Écrivez votre note ici…"></textarea>
+ <div class="subtle">Enregistrement automatique sur cet appareil.</div>
+</section>
+<section id="settingsView" class="panel extra-view" hidden>
+ <div class="eyebrow muted">PERSONNALISATION</div><h2>Réglages</h2>
+ <div class="settings-row"><div><strong>Profil sur cet appareil</strong><p class="subtle">Votre profil et vos données restent enregistrés dans ce navigateur.</p></div><button class="plain-btn" id="editProfile">Modifier</button></div>
+ <div class="settings-row"><div><strong>Compte synchronisé</strong><p class="subtle">Connectez-vous pour retrouver vos données sur plusieurs appareils.</p></div><button class="plain-btn" id="settingsAccount">Mon compte</button></div>
+ <div class="settings-row"><div><strong>Ville pour la météo</strong><p id="settingsCity" class="subtle"></p></div><button class="plain-btn" id="editCity">Modifier</button></div>
+ <div class="settings-row"><div><strong>Mode plein écran</strong><p class="subtle">Sur iPad, ajoutez Maison à l’écran d’accueil depuis le menu Partager de Safari pour une ouverture comme une app.</p></div><button class="plain-btn" id="settingsFullscreen">Ouvrir</button></div>
+ <div class="settings-row"><div><strong>Garder l’écran allumé</strong><p class="subtle">Maintient l’écran actif pendant que Maison est visible, si le navigateur le permet.</p></div><button class="plain-btn" id="wakeToggle" aria-pressed="false">Activer</button></div>
+ <div class="settings-row"><div><strong>Sauvegarde</strong><p class="subtle">Exportez vos tâches et notes pour conserver une copie.</p></div><button class="plain-btn" id="exportData">Exporter</button></div>
+</section>
+<footer><span class="status-dot"></span> <span id="saveStatus">Données enregistrées sur cet appareil</span><span class="footer-brand">MAISON</span></footer>
+</main>
+<dialog id="eventDialog">
+<form id="eventForm">
+ <div class="dialog-head"><h2 id="eventHeading">Nouvelle tâche</h2><button type="button" class="close" data-close="eventDialog" aria-label="Fermer">×</button></div>
+ <label>Titre<input id="eventTitle" required maxlength="100" placeholder="Ex. Faire les courses"></label>
+ <label>Jour<input id="eventDate" type="date" required></label>
+ <div class="form-row"><label>Début<input id="eventStart" type="time" required></label><label>Fin<input id="eventEnd" type="time" required></label></div>
+ <label>Couleur<select id="eventColor"><option value="violet">Violet</option><option value="blue">Bleu</option><option value="green">Vert</option><option value="amber">Ambre</option><option value="rose">Rose</option></select></label>
+ <label class="check-label"><input id="eventDone" type="checkbox"> Tâche terminée</label>
+ <p class="error" id="eventError" role="alert"></p>
+ <div class="dialog-actions"><button type="button" class="danger" id="deleteEvent" hidden>Supprimer</button><button type="submit" class="primary">Enregistrer</button></div>
+</form>
+</dialog>
+<dialog id="profileDialog">
+<form id="profileForm">
+ <div class="dialog-head"><h2>Mon profil</h2><button type="button" class="close" data-close="profileDialog" aria-label="Fermer">×</button></div>
+ <label>Profil actif<select id="profileSelect"></select></label>
+ <label>Prénom<input id="profileInput" maxlength="35" required placeholder="Votre prénom"></label>
+ <p class="subtle">Ce profil reste actif sur cet appareil. Effacer les données du navigateur peut le supprimer.</p>
+ <div class="dialog-actions"><button class="plain-btn" type="button" id="profileAccount">Compte</button><button class="primary" type="submit">Enregistrer</button></div>
+</form>
+</dialog>
+<dialog id="accountDialog">
+<div class="dialog-head"><h2>Mon compte</h2><button type="button" class="close" data-close="accountDialog" aria-label="Fermer">×</button></div>
+<div id="accountSigned" hidden>
+ <p id="accountEmail"></p><p class="subtle" id="accountStatus"></p>
+ <div id="conflictActions" hidden><p class="error">Une autre version existe sur le serveur.</p><button class="plain-btn" id="useServer">Utiliser le serveur</button> <button class="plain-btn" id="useLocal">Garder ma version</button></div>
+ <div class="dialog-actions"><button class="plain-btn" id="syncNow">Synchroniser</button><button class="danger" id="logout">Déconnexion</button></div>
+</div>
+<form id="accountForm">
+ <p class="subtle" id="accountIntro">Créez un compte pour synchroniser le profil actuel ou connectez-vous à un compte existant.</p>
+ <label>Adresse e-mail<input id="accountInput" type="email" autocomplete="username" required maxlength="254"></label>
+ <label>Mot de passe<input id="passwordInput" type="password" autocomplete="current-password" required minlength="8" maxlength="128"></label>
+ <p class="error" id="accountError" role="alert"></p>
+ <div class="dialog-actions"><button type="button" class="plain-btn" id="toggleAccount">Créer un compte</button><button class="primary" type="submit" id="accountSubmit">Se connecter</button></div>
+</form>
+</dialog>
+<dialog id="cityDialog">
+<form id="cityForm">
+ <div class="dialog-head"><h2>Choisir une ville</h2><button type="button" class="close" data-close="cityDialog" aria-label="Fermer">×</button></div>
+ <label>Ville<input id="cityInput" required placeholder="Ex. Lyon" autocomplete="off"></label>
+ <button type="submit" class="primary">Rechercher</button>
+ <div id="cityResults" class="city-results" aria-live="polite"></div>
+ <button type="button" class="text-btn" id="geolocate"><span data-icon="pin"></span> Utiliser ma position</button>
+</form>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="config.js"></script>
+<script src="supabase-adapter.js"></script>
+<script src="app.js"></script>
+</body></html>
