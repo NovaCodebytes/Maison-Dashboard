@@ -44,4 +44,3 @@ git commit -m "Ajouter Maison"
 git remote add origin https://github.com/VOTRE-COMPTE/VOTRE-DEPOT.git
 git push -u origin main
 ```
-https://novacodebytes.github.io/Maison-Dashboard/

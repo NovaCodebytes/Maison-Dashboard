@@ -193,13 +193,24 @@ $('geolocate').onclick=()=>{
  $('cityResults').replaceChildren(el('p','','Localisation…'));
  navigator.geolocation.getCurrentPosition(p=>setCity({name:'Ma position',lat:p.coords.latitude,lon:p.coords.longitude}),()=>{$('cityResults').replaceChildren(el('p','','Position indisponible. Choisissez une ville.'));},{timeout:10000});
 };
+function isIPadOrIPhone(){
+ return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+}
+function isStandaloneApp(){
+ return navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
+}
 function fullScreen(){
+ if(isIPadOrIPhone()){
+  if(isStandaloneApp()){toast('Maison est déjà ouverte comme une app');return;}
+  changeView('reglages');toast('Sur iPad : Partager → Sur l’écran d’accueil');return;
+ }
  if(document.fullscreenElement){document.exitFullscreen?.();return;}
  if(document.documentElement.requestFullscreen){
   document.documentElement.requestFullscreen().catch(showFullHelp);
  }else showFullHelp();
 }
 function showFullHelp(){changeView('reglages');toast('Sur iPad : Partager → Sur l’écran d’accueil');}
+$('homeButton').onclick=()=>changeView('accueil');
 $('fullscreen').onclick=fullScreen;$('settingsFullscreen').onclick=fullScreen;
 $('exportData').onclick=()=>{
  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
